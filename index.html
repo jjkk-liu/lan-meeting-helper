@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>局域网投屏控制台</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 25px; background-color: #f4f6f8; color: #333; display: flex; flex-direction: column; align-items: center; min-height: 100vh;}
+        
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 25px; width: 100%; max-width: 500px; text-align: center; }
+        h2 { font-size: 16px; margin-top: 0; color: #666; font-weight: normal; margin-bottom: 15px; letter-spacing: 1px;}
+        
+        #url-display { font-size: 24px; color: #0078D7; font-weight: bold; user-select: all; padding: 15px; background: #f0f7ff; border-radius: 8px; letter-spacing: 1px; border: 1px dashed #a7cffa; margin-bottom: 5px; transition: background 0.2s;}
+        #url-display:hover { background: #e6f2ff; }
+        
+        /* 核心修改：按钮组改为垂直居中布局 */
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 15px; }
+        
+        /* 统一按钮的宽度和样式 */
+        button { width: 100%; max-width: 280px; padding: 12px 20px; font-size: 15px; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); font-weight: bold; }
+        
+        /* 开始按钮 */
+        .btn-primary { background-color: #0078D7; color: white; box-shadow: 0 4px 12px rgba(0, 120, 215, 0.3); }
+        .btn-primary:hover { background-color: #006abc; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 120, 215, 0.4); }
+        .btn-primary:active { transform: translateY(0); }
+        
+        /* 取消按钮（初始隐藏） */
+        .btn-danger { background-color: #e81123; color: white; display: none; box-shadow: 0 4px 12px rgba(232, 17, 35, 0.3); } 
+        .btn-danger:hover { background-color: #cc0f1f; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(232, 17, 35, 0.4); }
+        
+        /* 退出按钮 */
+        .btn-outline { background-color: #ffffff; color: #555; border: 1px solid #d1d5db; }
+        .btn-outline:hover { background-color: #f3f4f6; border-color: #9ca3af; color: #333;}
+        .btn-outline:active { background-color: #e5e7eb; }
+
+        /* 本地预览视频画面 */
+        video { width: 100%; max-height: 250px; border-radius: 8px; margin-top: 25px; background: #000; object-fit: contain; box-shadow: 0 8px 16px rgba(0,0,0,0.15); display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>接收端浏览器访问地址</h2>
+        <div id="url-display">正在获取地址...</div>
+    </div>
+
+    <div class="card">
+        <h2>投屏控制</h2>
+        <div class="btn-group">
+            <button id="startBtn" class="btn-primary">开始投屏 / 切换画面</button>
+            <button id="stopBtn" class="btn-danger">取消投屏</button>
+            <button id="exitBtn" class="btn-outline">退出程序</button>
+        </div>
+        <div style="font-size: 13px; color: #888; margin-top: 20px; line-height: 1.5;">
+            💡 提示：最小化到任务栏的窗口无法被捕获。<br>投屏时请保持窗口处于打开状态（允许被其他窗口遮挡）。
+        </div>
+        <video id="localVideo" autoplay muted></video>
+    </div>
+
+    <script src="./renderer.js"></script>
+</body>
+</html>
